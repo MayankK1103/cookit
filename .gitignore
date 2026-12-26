@@ -1,0 +1,5 @@
+# Finder settings that macOS adds to folders
+.DS_Store
+
+# Real passwords and keys go in .env files, which are never committed
+.env

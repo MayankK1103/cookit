@@ -1,0 +1,20 @@
+# Local Postgres for development.
+#   docker compose up -d      start it
+#   docker compose down       stop it, keep the data
+#   docker compose down -v    stop it and DELETE the data (fresh start)
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: cookit
+      POSTGRES_USER: cookit
+      POSTGRES_PASSWORD: cookit
+    ports:
+      # your Mac : container. 5433 avoids clashing with another Postgres on 5432.
+      - "127.0.0.1:5433:5432"
+    volumes:
+      # Keeps the data when the container is stopped.
+      - cookit-data:/var/lib/postgresql/data
+
+volumes:
+  cookit-data:
