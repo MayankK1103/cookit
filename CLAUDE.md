@@ -104,13 +104,13 @@ Done:
 - Postgres, Flyway and JPA setup
 - `V1__create_recipe_tables.sql` (ingredient, recipe, step)
 - First run: the app starts, Flyway created the V1 tables, and a restart doesn't rerun V1
+- Project is in git and on GitHub (github.com/MayankK1103/cookit), with a README and ER diagram
 
 Next:
 1. I write `V2__create_meal_plan_tables.sql`: recipe_ingredient, meal_plan, meal_plan_entry
 2. Recipes end to end: entity, repository, service, controller
 3. Meal plans end to end
 4. Grocery list calculation, its tests, and CI
-5. Web page and README
+5. Web page, and finish the README
 
-Also to do: put the project in git and push it to GitHub.
 Update this section as steps are finished.
