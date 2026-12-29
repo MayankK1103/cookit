@@ -38,6 +38,17 @@ People also shop for a few days or for two weeks. The label is optional display 
 Things a parent owns go with it: a recipe's steps and ingredient lines, a plan's entries.
 Shared things are protected: a recipe used in a plan, an ingredient used in a recipe.
 
+**20. Units are a fixed list of eight, and the database enforces it.** (2026-12-28)
+G, ML, TSP, TBSP, CUP, OZ, LB, COUNT. A typo like CUPZ would quietly split one ingredient
+into two grocery lines, so a CHECK rejects it. OZ and LB are there because US recipes use
+them. Uppercase matches Java enum names. Given up: 1 lb + 8 oz shows as two lines, and a new
+unit needs a migration. Claude brought it up, and we worked out the reasoning together.
+
+**21. An amount and its unit come together, or both are empty.** (2026-12-28)
+"2" with no unit could mean 2 cups or 2 eggs. Eggs are stored as 3 COUNT. Given up: typing
+just "3 eggs" without picking a unit. Claude brought it up, and we worked out the reasoning
+together.
+
 ## Grocery list
 
 **10. Amounts are computed, not stored.**
@@ -83,7 +94,6 @@ One command gives anyone the same database version, without installing Postgres.
 
 ## Not settled yet
 
-- The exact list of units
 - What a checkmark does when the amount changes after you tick it
 - How extra items such as paper towels fit in, since they aren't ingredients
 - What makes two ingredients the same ("Flour" and "flour" currently count as different)

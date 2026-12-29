@@ -61,7 +61,8 @@ New to me: Java (I know Python well), Spring, JPA, Docker.
 | meal_plan_entry | meal_plan_id, recipe_id, desired_servings, number_of_times |
 
 Rules:
-- `amount` and `unit` can be empty, for lines like "salt, to taste".
+- `amount` and `unit` can be empty, for lines like "salt, to taste". Both are filled in or
+  both are empty.
 - The same recipe can appear twice in one plan (6 servings Saturday, 2 on Tuesday).
 - Deleting a recipe deletes its steps and ingredient lines. It's blocked if a plan uses it.
 - Deleting a meal plan deletes its entries, never the recipes.
@@ -73,8 +74,8 @@ Grocery calculation, per ingredient:
     amount × (desired_servings ÷ recipe.servings) × number_of_times
 
 Add amounts up only when the units match. Otherwise show separate lines. Group by
-ingredient id, not name. Use BigDecimal, never double. Units are a fixed set
-(g, ml, cup, count and so on; the exact list isn't settled).
+ingredient id, not name. Use BigDecimal, never double. Units are a fixed set,
+stored in uppercase: G, ML, TSP, TBSP, CUP, OZ, LB, COUNT.
 
 ## Code structure
 
@@ -105,12 +106,13 @@ Done:
 - `V1__create_recipe_tables.sql` (ingredient, recipe, step)
 - First run: the app starts, Flyway created the V1 tables, and a restart doesn't rerun V1
 - Project is in git and on GitHub (github.com/MayankK1103/cookit), with a README and ER diagram
+- `V2__create_meal_plan_tables.sql` (recipe_ingredient, meal_plan, meal_plan_entry). Its
+  rules were tested on Postgres, and Flyway has run it
 
 Next:
-1. I write `V2__create_meal_plan_tables.sql`: recipe_ingredient, meal_plan, meal_plan_entry
-2. Recipes end to end: entity, repository, service, controller
-3. Meal plans end to end
-4. Grocery list calculation, its tests, and CI
-5. Web page, and finish the README
+1. Recipes end to end: entity, repository, service, controller
+2. Meal plans end to end
+3. Grocery list calculation, its tests, and CI
+4. Web page, and finish the README
 
 Update this section as steps are finished.
